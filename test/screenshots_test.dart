@@ -64,5 +64,14 @@ void main() {
     await tester.tap(find.text('Design studio'));
     await tester.pumpAndSettle();
     await _capture(tester, key, 'conversation');
+
+    await tester.tap(find.byTooltip('Conversation summary'));
+    await tester.pumpAndSettle();
+    await _capture(tester, key, 'summary');
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Group info'));
+    await tester.pumpAndSettle();
+    await _capture(tester, key, 'group-info');
   }, skip: !enabled);
 }

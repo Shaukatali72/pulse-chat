@@ -6,15 +6,20 @@ A Flutter messaging portfolio project with a Python FastAPI backend, room-scoped
 
 Rendered from the implemented widgets at a 390 × 844 logical-pixel viewport using fictional messages.
 
-| Inbox | Conversation |
-| --- | --- |
-| <img src="docs/screenshots/inbox.png" width="310" alt="PulseChat room list"> | <img src="docs/screenshots/conversation.png" width="310" alt="Chat with quick replies and composer"> |
+| Inbox | Conversation | Conversation summary |
+| --- | --- | --- |
+| <img src="docs/screenshots/inbox.png" width="230" alt="Inbox"/> | <img src="docs/screenshots/conversation.png" width="230" alt="Conversation"/> | <img src="docs/screenshots/summary.png" width="230" alt="Conversation summary"/> |
+
+| Group info |
+| --- |
+| <img src="docs/screenshots/group-info.png" width="230" alt="Group info"/> |
 
 ## Implemented
 
 - Three sample rooms, room navigation, message composer and manual refresh.
 - API mode sends and lists messages, persists them by room, and polls every five seconds.
 - Demo mode uses fictional in-memory messages. Fixed quick-reply chips populate the composer; a separate backend endpoint offers deterministic contextual suggestions.
+- Recent message summary (extractive demo; optional OpenAI summarization with user consent) and recent participant information.
 - Flutter Material 3, Cubit, repository interface and separate domain/data/presentation folders.
 - Parameterized SQLite statements, input validation, timeouts and error states.
 
@@ -59,4 +64,10 @@ Optional screenshot test: `CAPTURE_SCREENSHOTS=1 FLUTTER_ROOT=/path/to/flutter f
 
 ![PulseChat concept board, not implemented screens](docs/design/concept.png)
 
-Future work: authentication and authorization, WebSockets, pagination, message status, live model suggestions with consent, user settings, attachments and native device tests. Current suggestions are rule-based/fixed, not live AI; periodic polling is not WebSocket delivery.
+Future work: authentication and authorization, WebSockets, pagination, message status, user settings, attachments, calls, production membership and native device tests. Quick replies remain rule-based/fixed; optional model summaries are not live-tested. Periodic polling is not WebSocket delivery.
+
+## Hosted reviewer sandbox
+
+Python service code stays in `backend/` in this repository; Flutter remains in `lib/`. See [deployment instructions](DEPLOYMENT.md) and the [Render Blueprint](render.yaml). The protected HTTPS gateway, Docker configuration and tests are included; no live deployment or live model connection is claimed. Configure model/key only in server environment secrets. Free Render instances have ephemeral storage and cold starts.
+
+**Verification scope:** Flutter static analysis, widget tests and deterministic screen captures; no claim of physical-device release certification or complete concept-board parity.

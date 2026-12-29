@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pulse_chat/features/chat/data/chat_repository.dart';
 import 'package:pulse_chat/features/chat/domain/message.dart';
 import 'package:pulse_chat/features/chat/presentation/chat_cubit.dart';
+import 'package:pulse_chat/features/chat/presentation/room_pages.dart';
 
 void main() {
   const url = String.fromEnvironment('PULSE_API_URL');
@@ -186,6 +187,39 @@ class _ConversationState extends State<_Conversation> {
           tooltip: 'Refresh messages',
           icon: const Icon(Icons.refresh),
           onPressed: context.read<ChatCubit>().refresh,
+        ),
+        IconButton(
+          tooltip: 'Conversation summary',
+          icon: const Icon(Icons.auto_awesome),
+          onPressed: () async {
+            final cubit = context.read<ChatCubit>();
+            await Navigator.of(context).push<void>(
+              MaterialPageRoute(
+                builder: (_) => SummaryPage(
+                  repository: cubit.repository,
+                  room: widget.room,
+                ),
+              ),
+            );
+          },
+        ),
+        IconButton(
+          tooltip: 'Group info',
+          icon: const Icon(Icons.info_outline),
+          onPressed: () async {
+            final members = context
+                .read<ChatCubit>()
+                .state
+                .messages
+                .map((message) => message.author)
+                .toSet();
+            await Navigator.of(context).push<void>(
+              MaterialPageRoute(
+                builder: (_) =>
+                    GroupInfoPage(room: widget.room, participants: members),
+              ),
+            );
+          },
         ),
       ],
     ),
